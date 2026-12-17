@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://stalwart-concha-1f6985.netlify.app/sitemap.xml

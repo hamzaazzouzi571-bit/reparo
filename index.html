@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reparo — Vind een verstandige volgende stap</title>
+<meta name="description" content="Reparo helpt je veilig nadenken over herstellen of vervangen.">
+<meta name="google-site-verification" content="0hAfvua2pO_pXZEUvP1DtxyQwpxLzdkLXllJ_yjcVYg">
+<style>
+:root{--navy:#12345b;--blue:#2584e8;--pale:#eaf3ff;--bg:#f4f7fb;--ink:#172b43;--muted:#607187;--line:#dfe8f2;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,Arial,sans-serif}.wrap{width:min(1060px,92%);margin:auto}
+header{background:#fff;border-bottom:1px solid var(--line)}.nav{height:70px;display:flex;align-items:center;justify-content:space-between}.logo{font-size:25px;font-weight:850;letter-spacing:-1px;color:var(--navy);text-decoration:none;display:flex;align-items:center;gap:9px}.symbol{display:grid;place-items:center;width:34px;height:34px;background:var(--blue);color:white;border-radius:11px;font-size:19px}.nav a:last-child{font-size:14px;color:var(--blue);font-weight:700;text-decoration:none}
+.hero{padding:65px 0 52px;background:linear-gradient(125deg,#fff,#edf5ff)}.hero h1{font-size:clamp(38px,6vw,60px);line-height:1.07;letter-spacing:-2px;color:var(--navy);max-width:730px;margin:12px 0}.hero h1 span{color:var(--blue)}.eyebrow{font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#176dc8}.lead{max-width:650px;color:var(--muted);font-size:18px}.button{border:0;border-radius:11px;background:var(--blue);color:#fff;padding:13px 19px;font-weight:750;font-size:15px;cursor:pointer;text-decoration:none;display:inline-block}.button:hover{background:#176dc8}.button.alt{background:#fff;color:var(--navy);border:1px solid var(--line);margin-left:8px}
+section{padding:55px 0}.heading{text-align:center;margin:0 auto 28px;max-width:650px}.heading h2{color:var(--navy);font-size:31px;letter-spacing:-.8px;margin:0 0 7px}.heading p{color:var(--muted);margin:0}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.category{background:#fff;border:1px solid var(--line);border-radius:16px;padding:19px;cursor:pointer;text-align:left;color:var(--ink);font:inherit;transition:.15s}.category:hover,.category.active{border-color:var(--blue);box-shadow:0 8px 25px #12345b12;transform:translateY(-2px)}.category .emoji{font-size:27px}.category strong{display:block;color:var(--navy);margin:7px 0 3px}.category small{color:var(--muted)}
+.panel{max-width:760px;margin:auto;background:#fff;border:1px solid var(--line);border-radius:20px;padding:25px;box-shadow:0 12px 34px #12345b0a}.field{margin-bottom:17px}.field label{display:block;color:var(--navy);font-weight:750;font-size:14px;margin-bottom:7px}select,textarea,input{width:100%;border:1px solid #d5e0ec;border-radius:10px;padding:12px 13px;font:inherit;color:var(--ink);background:#fff}textarea{min-height:100px;resize:vertical}select:focus,textarea:focus,input:focus{outline:3px solid #2584e82a;border-color:var(--blue)}.output{display:none;margin-top:18px;background:#eff6ff;border:1px solid #d4e7ff;border-radius:14px;padding:18px}.output h3{margin:0 0 8px;color:var(--navy)}.output li{margin:7px 0}.warning{margin-top:18px;padding:14px;border:1px solid #f0dfb6;background:#fff9e9;border-radius:12px;color:#70551e;font-size:13px}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.step{background:#fff;border:1px solid var(--line);border-radius:15px;padding:20px}.step b{color:var(--blue);font-size:13px}.step h3{font-size:17px;color:var(--navy);margin:8px 0}.step p{font-size:14px;color:var(--muted);margin:0}.bottom{background:var(--navy);color:#fff;border-radius:19px;padding:30px;display:flex;justify-content:space-between;align-items:center;gap:20px}.bottom h2{margin:0 0 4px}.bottom p{margin:0;color:#d0dfef}.bottom a{background:#fff;color:var(--navy);white-space:nowrap}footer{padding:26px 0;color:#74869b;font-size:12px}.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:760px){.grid{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr}.hero{padding:48px 0}.button.alt{margin:9px 0 0}.bottom{align-items:flex-start;flex-direction:column}}
+@media(max-width:430px){.panel{padding:17px}.grid{gap:9px}.category{padding:14px}.heading h2{font-size:27px}}
+</style></head>
+<body>
+<header><div class="wrap nav"><a class="logo" href="#"><span class="symbol">R</span>reparo</a><a href="#zoek">Start een zoektocht →</a></div></header>
+<main>
+<section class="hero"><div class="wrap"><div class="eyebrow">Een slimmer begin bij een defect</div><h1>Niet zeker wat er kapot is?<br><span>Begin bij Reparo.</span></h1><p class="lead">Beschrijf wat er misgaat. Reparo helpt je met algemene, veilige eerste stappen en laat zien wanneer je beter een vakpersoon inschakelt.</p><a class="button" href="#zoek">Beschrijf je probleem</a><a class="button alt" href="#hoe">Hoe werkt het?</a></div></section>
+<section><div class="wrap"><div class="heading"><h2>Kies wat niet goed werkt</h2><p>Selecteer een categorie om de zoekhulp alvast in te vullen.</p></div><div class="grid" id="categories">
+<button class="category" data-cat="Fiets"><span class="emoji">🚲</span><strong>Fietsen</strong><small>Elektrische fiets, fatbike en meer</small></button>
+<button class="category" data-cat="Telefoon"><span class="emoji">📱</span><strong>Telefoons</strong><small>Samsung, iPhone en meer</small></button>
+<button class="category" data-cat="Huishoudtoestel"><span class="emoji">🧺</span><strong>Huishoudtoestellen</strong><small>Wasmachine, koelkast en meer</small></button>
+<button class="category" data-cat="Grasmaaier"><span class="emoji">🌿</span><strong>Grasmaaiers</strong><small>Accu, elektrisch en benzine</small></button>
+</div></div></section>
+<section id="zoek" style="background:#fff"><div class="wrap"><div class="heading"><h2>Vertel wat er aan de hand is</h2><p>Je hoeft geen technische termen te kennen. Beschrijf het gewoon in je eigen woorden.</p></div>
+<div class="panel"><div class="field"><label for="cat">Categorie</label><select id="cat"><option value="">Kies een categorie</option><option>Grasmaaier</option><option>Fiets</option><option>Telefoon</option><option>Huishoudtoestel</option><option>Anders</option></select></div>
+<div class="field" id="kindField" hidden><label for="kind">Soort</label><select id="kind"><option value="">Kies een soort</option></select></div>
+<div class="field" id="otherKindField" hidden><label for="otherKind">Andere soort – schrijf zelf</label><input id="otherKind" maxlength="60" placeholder="Typ hier het soort toestel"></div>
+<div class="field" id="brandField" hidden><label for="brand">Merk</label><select id="brand"><option value="">Kies een merk</option></select></div>
+<div class="field" id="otherBrandField" hidden><label for="otherBrand">Ander merk – schrijf zelf</label><input id="otherBrand" maxlength="60" placeholder="Typ hier het merk"></div>
+<div class="field" id="otherCategoryField" hidden><label for="otherCategory">Welke categorie?</label><input id="otherCategory" maxlength="60" placeholder="Schrijf zelf wat je wilt herstellen"></div>
+<div class="field" id="problemField" hidden><label for="problem">Wat is het probleem?</label><select id="problem"><option value="">Kies een probleem</option></select></div>
+<div class="field"><label for="desc">Beschrijf het probleem in je eigen woorden</label><textarea id="desc" placeholder="Wat gebeurt er precies? Wanneer begon het? Zijn er foutmeldingen?"></textarea></div>
+<button class="button" id="submit">Bekijk gratis Reparo-hulp</button>
+<p style="font-size:13px;color:var(--muted);margin:12px 0 0">Je beschrijving blijft op deze pagina. Er wordt niets naar een server gestuurd en er zijn geen AI-kosten.</p>
+<div class="output" id="output" aria-live="polite"></div>
+<div class="warning"><b>Veiligheid eerst.</b> Dit is een eerste prototype met algemene informatie, geen technische diagnose. Open geen apparaten, raak geen bedrading of bewegende onderdelen aan en stop met gebruiken bij rook, vonken, brandlucht, oververhitting of een beschadigde batterij. Vraag dan professionele hulp.</div>
+</div></div></section>
+<section id="hoe"><div class="wrap"><div class="heading"><h2>Van probleem naar volgende stap</h2><p>Reparo maakt het makkelijker om rustig te bepalen wat je kunt doen.</p></div><div class="steps"><article class="step"><b>STAP 01</b><h3>Beschrijf het</h3><p>Kies een categorie en leg uit wat je merkt.</p></article><article class="step"><b>STAP 02</b><h3>Bekijk de opties</h3><p>Lees algemene aandachtspunten en veiligheidsadvies.</p></article><article class="step"><b>STAP 03</b><h3>Beslis verstandig</h3><p>Volg de handleiding of schakel een geschikte hersteller in.</p></article></div></div></section>
+<section><div class="wrap"><div class="bottom"><div><h2>Slim zoeken. Slim herstellen.</h2><p>We bouwen Reparo stap voor stap uit voor België.</p></div><a class="button" href="#zoek">Probeer de zoekhulp</a></div></div></section>
+</main><footer><div class="wrap foot"><span>© 2026 Reparo · conceptprototype</span><span>Gratis hulpsysteem · geen AI-verbinding · geen gegarandeerde diagnose.</span></div></footer>
+<script>
+const $=id=>document.getElementById(id);
+const cat=$('cat'),kind=$('kind'),brand=$('brand'),problem=$('problem'),desc=$('desc'),out=$('output');
+const data={
+ 'Grasmaaier':{kinds:['Accugrasmaaier','Elektrische grasmaaier','Benzinegrasmaaier','Robotmaaier','Zitmaaier'],brands:['Bosch','Gardena','Makita','Stihl','Honda','Einhell','Black+Decker','Husqvarna','Parkside','Andere'],problems:['Start niet','Maaimes draait niet','Valt steeds uit','Maait niet goed','Accu laadt niet op','Rijdt niet vooruit','Maakt veel lawaai','Robotmaaier vindt laadstation niet','Andere']},
+ 'Fiets':{kinds:['Elektrische fiets','Fatbike','Stadsfiets','Mountainbike','Racefiets','Vouwfiets','Andere'],brands:['Gazelle','Trek','Cube','Batavus','Giant','Stella','Specialized','Cortina','Fongers','Andere'],problems:['Start niet','Elektrische ondersteuning werkt niet','Accu laadt niet op','Display werkt niet','Foutcode op het scherm','Ketting valt eraf','Remmen werken niet goed','Band is lek','Motor maakt lawaai','Andere']},
+ 'Telefoon':{kinds:['Smartphone','Andere'],brands:['Samsung','Apple iPhone','Xiaomi','Redmi','Oppo','OnePlus','Motorola','Google Pixel','Huawei','Andere'],problems:['Start niet op','Batterij loopt snel leeg','Laadt niet op','Scherm reageert niet','Scherm beschadigd','Geen geluid','Camera werkt niet','Wifi werkt niet','Wordt te warm','Apps lopen vast','Andere']},
+ 'Huishoudtoestel':{kinds:['Wasmachine','Droogkast','Vaatwasser','Koelkast','Diepvriezer','Oven','Microgolfoven','Stofzuiger','Koffiemachine','Andere'],brands:['Bosch','Siemens','Samsung','LG','Whirlpool','AEG','Miele','Philips','Beko','Electrolux','Zanussi','Andere'],problems:['Start niet','Pompt geen water af','Wordt niet warm','Wast niet goed','Koelt niet','Vriest niet','Maakt veel lawaai','Lekt water','Geeft foutcode','Maakt geen koffie','Andere']}
+};
+function fill(select,items,label){select.innerHTML='<option value="">'+label+'</option>'+items.map(x=>'<option>'+x+'</option>').join('');}
+function update(){const d=data[cat.value];$('kindField').hidden=!d;$('brandField').hidden=!d;$('problemField').hidden=!d;$('otherCategoryField').hidden=cat.value!=='Anders';$('otherBrandField').hidden=true;$('otherKindField').hidden=true;if(d){fill(kind,d.kinds,'Kies een soort');fill(brand,d.brands,'Kies een merk');fill(problem,d.problems,'Kies een probleem');}else{fill(kind,[],'Kies een soort');fill(brand,[],'Kies een merk');fill(problem,[],'Kies een probleem');}}
+cat.addEventListener('change',()=>{update();});
+brand.addEventListener('change',()=>{$('otherBrandField').hidden=brand.value!=='Andere';});
+kind.addEventListener('change',()=>{$('otherKindField').hidden=kind.value!=='Andere';});
+document.querySelectorAll('.category').forEach(b=>b.addEventListener('click',()=>{const v=b.dataset.cat;cat.value=v;update();document.querySelectorAll('.category').forEach(x=>x.classList.toggle('active',x===b));$('zoek').scrollIntoView({behavior:'smooth'});desc.focus();}));
+function esc(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+const advice={
+ 'Grasmaaier':{
+  'Start niet':['Zet de maaier uit en haal de stekker of accu eruit volgens de handleiding.','Controleer alleen van buitenaf of de accu geladen is en of de veiligheidsbeugel correct gebruikt wordt.','Raadpleeg de handleiding voor de betekenis van lampjes of foutmeldingen.'],
+  'Maaimes draait niet':['Schakel de maaier volledig uit en koppel de stroombron los.','Probeer het mes niet met de hand te draaien en open de machine niet.','Laat een hersteller controleren of er een blokkering of technisch defect is.'],
+  'Accu laadt niet op':['Gebruik alleen de originele of door de fabrikant goedgekeurde lader.','Controleer zonder iets open te maken of stopcontact en laadstekker goed aangesloten zijn.','Stop bij warmte, zwelling, geur of beschadiging en vraag professionele hulp.']
+ },
+ 'Fiets':{
+  'Start niet':['Controleer of de accu correct geplaatst is en voldoende geladen is volgens de handleiding.','Schakel het systeem uit en weer aan volgens de instructies van de fabrikant.','Noteer eventuele foutcode en vraag bij elektrische storingen een fietstechnicus.'],
+  'Elektrische ondersteuning werkt niet':['Controleer de ondersteuningsstand en of het display een foutmelding toont.','Controleer alleen visueel of de accu goed vastzit.','Laat sensor, bekabeling en motor door een fietstechnicus nakijken.'],
+  'Foutcode op het scherm':['Noteer de volledige foutcode en het merk en model van de fiets.','Zoek de betekenis op in de officiële handleiding van de fabrikant.','Blijf niet rijden als de fiets onverwacht uitvalt of onveilig aanvoelt.'],
+  'Ketting valt eraf':['Gebruik de fiets voorlopig niet als de ketting blijft aflopen.','Laat ketting, tandwielen en derailleur of kettingspanning nakijken door een fietsenmaker.']
+ },
+ 'Telefoon':{
+  'Start niet op':['Laad de telefoon met een geschikte lader en kabel.','Controleer of het stopcontact werkt en laat de telefoon even opladen.','Volg de officiële herstartinstructies van het merk.'],
+  'Laadt niet op':['Controleer een andere geschikte kabel en adapter.','Kijk of de laadpoort zichtbaar vuil of beschadigd is, maar steek er geen metalen voorwerp in.','Stop met laden bij oververhitting of een beschadigde batterij en laat het toestel nakijken.'],
+  'Batterij loopt snel leeg':['Bekijk in de instellingen welke apps veel batterij gebruiken.','Controleer of software-updates beschikbaar zijn.','Als de telefoon erg warm wordt of de batterij bol staat, stop met gebruiken en vraag professionele hulp.']
+ },
+ 'Huishoudtoestel':{
+  'Start niet':['Controleer of het toestel correct aangesloten is en of de stroomvoorziening werkt.','Controleer of deur, deksel of beveiliging correct gesloten is.','Raadpleeg de handleiding voor foutmeldingen; open het toestel niet.'],
+  'Pompt geen water af':['Schakel het toestel uit en raadpleeg de handleiding voor de gebruikerscontrole van filter en afvoer.','Volg alleen de onderhoudsstappen die de fabrikant voor gebruikers toestaat.','Bij lekkage of twijfel: stop en contacteer een hersteller.'],
+  'Koelt niet':['Controleer de ingestelde temperatuur en of ventilatieruimte rond het toestel vrij is.','Controleer of de deur goed sluit.','Laat koeltechnische onderdelen door een vakpersoon nakijken; maak het koelsysteem niet open.']
+ },
+ 'Grasmaaier':{
+  'Valt steeds uit':['Schakel de maaier uit en laat hem afkoelen als hij warm aanvoelt.','Controleer volgens de handleiding of de accu voldoende geladen is of de stroomkabel onbeschadigd is.','Laat de maaier nakijken als hij opnieuw uitvalt.'],
+  'Maait niet goed':['Schakel de maaier uit en koppel de stroombron los voordat je hem verplaatst of schoonmaakt.','Controleer in de handleiding welke reiniging en maaihoogte de fabrikant aanbeveelt.','Laat een bot of beschadigd mes door een vakpersoon beoordelen.'],
+  'Rijdt niet vooruit':['Gebruik de maaier niet als de aandrijving onverwacht hapert.','Controleer alleen de instellingen en bediening volgens de handleiding.','Laat de aandrijving door een hersteller nakijken.'],
+  'Maakt veel lawaai':['Schakel de maaier uit en gebruik hem niet verder bij plots of ongewoon lawaai.','Controleer van buitenaf of er zichtbare schade is; raak het mes niet aan.','Laat de maaier door een vakpersoon nakijken.'],
+  'Robotmaaier vindt laadstation niet':['Controleer of laadstation en maaier volgens de handleiding geplaatst zijn.','Controleer of de stroomindicator van het laadstation normaal brandt.','Raadpleeg de handleiding voor meldingen over begrenzingsdraad of navigatie.']
+ },
+ 'Fiets':{
+  'Accu laadt niet op':['Gebruik alleen de goedgekeurde lader voor dit fietsmodel.','Controleer of stopcontact, lader en aansluitingen aan de buitenkant onbeschadigd zijn.','Stop bij warmte, zwelling, geur of beschadiging en laat de accu professioneel nakijken.'],
+  'Display werkt niet':['Controleer volgens de handleiding of de accu voldoende geladen en correct geplaatst is.','Schakel het systeem uit en weer aan zoals de fabrikant voorschrijft.','Laat stekkers, bekabeling en display door een fietstechnicus controleren.'],
+  'Remmen werken niet goed':['Rijd niet verder als de remmen minder goed werken.','Controleer alleen van buitenaf of er zichtbare schade of lekkage is.','Laat de remmen zo snel mogelijk door een fietsenmaker nakijken.'],
+  'Band is lek':['Gebruik de fiets niet met een lege of beschadigde band.','Controleer de band op zichtbare schade zonder scherpe voorwerpen te verwijderen.','Laat de binnenband of band herstellen of vervangen als je dit niet veilig zelf kunt.'],
+  'Motor maakt lawaai':['Stop met rijden als het geluid nieuw, hard of schurend is.','Noteer wanneer het geluid optreedt en of er een foutmelding verschijnt.','Laat motor en aandrijving door een fietstechnicus nakijken.']
+ },
+ 'Telefoon':{
+  'Scherm reageert niet':['Verwijder tijdelijk een hoesje of screenprotector als die zichtbaar op het scherm drukt.','Probeer de officiële herstartmethode van de fabrikant.','Als het scherm beschadigd is of niet reageert, laat het toestel nakijken.'],
+  'Scherm beschadigd':['Gebruik het toestel voorzichtig en raak losse glassplinters niet aan.','Maak regelmatig een back-up als het toestel nog werkt.','Laat het scherm door een betrouwbare hersteller beoordelen.'],
+  'Geen geluid':['Controleer het volume, de stille stand en of Bluetooth verbonden is met een ander apparaat.','Test het geluid met een andere app.','Blijft het probleem bestaan, laat luidspreker en microfoon nakijken.'],
+  'Camera werkt niet':['Sluit de camera-app volledig en open ze opnieuw.','Controleer of de app cameratoegang heeft en of er software-updates zijn.','Blijft de camera zwart of wazig, laat het toestel nakijken.'],
+  'Wifi werkt niet':['Controleer of andere apparaten met hetzelfde wifi-netwerk verbinden.','Schakel wifi op de telefoon uit en weer in.','Herstart de router alleen als je die mag bedienen; controleer daarna opnieuw.'],
+  'Wordt te warm':['Stop tijdelijk met intensief gebruik en haal het toestel uit direct zonlicht.','Koppel de lader los als de telefoon ongewoon heet wordt.','Bij zwelling, rook, geur of beschadiging: niet verder gebruiken of opladen en professionele hulp vragen.'],
+  'Apps lopen vast':['Sluit de app en start de telefoon opnieuw volgens de handleiding.','Controleer of er updates voor de app en telefoon beschikbaar zijn.','Controleer of er voldoende opslagruimte vrij is.']
+ },
+ 'Huishoudtoestel':{
+  'Wordt niet warm':['Controleer de gekozen instelling en het programma volgens de handleiding.','Controleer of de deur goed gesloten is en er geen foutmelding staat.','Laat verwarmingselementen en elektrische onderdelen door een vakpersoon nakijken.'],
+  'Wast niet goed':['Controleer of het juiste programma en de juiste hoeveelheid wasmiddel gebruikt worden.','Controleer de belading en reinig alleen onderdelen die volgens de handleiding voor gebruikers toegankelijk zijn.','Blijft het resultaat slecht, noteer de foutmelding en contacteer een hersteller.'],
+  'Vriest niet':['Controleer de ingestelde temperatuur en of de deur goed sluit.','Zorg dat ventilatieruimte rond het toestel vrij blijft.','Laat het koel- of vriessysteem door een vakpersoon nakijken; maak het niet open.'],
+  'Maakt veel lawaai':['Stop het toestel als het geluid plots hard is of gepaard gaat met sterke trillingen.','Controleer alleen of het toestel stabiel staat en niet tegen andere voorwerpen komt.','Raadpleeg de handleiding of contacteer een hersteller.'],
+  'Lekt water':['Schakel het toestel uit. Trek de stekker alleen uit als je veilig bij een droge aansluiting kunt.','Sluit de watertoevoer af als dat veilig en eenvoudig bereikbaar is.','Gebruik het toestel niet verder tot de oorzaak is nagekeken.'],
+  'Geeft foutcode':['Noteer de volledige foutcode en het modelnummer.','Zoek de code op in de officiële handleiding van het toestel.','Voer geen demontage uit; contacteer een hersteller als de melding blijft.'],
+  'Maakt geen koffie':['Controleer waterreservoir, koffiebonen of capsule en de gekozen instelling volgens de handleiding.','Voer alleen het voorgeschreven reinigings- of ontkalkingsprogramma uit.','Blijft het probleem bestaan, laat het toestel nakijken.']
+ }
+};
+$('submit').addEventListener('click',()=>{
+ out.style.display='block';
+ const d=data[cat.value], p=desc.value.trim();
+ if(!cat.value||!p){out.innerHTML='<h3>Vul de gegevens aan</h3><p>Kies een categorie en beschrijf kort wat je merkt.</p>';return;}
+ if(p.length>1800){out.innerHTML='<h3>Beschrijving is te lang</h3><p>Gebruik maximaal 1800 tekens.</p>';return;}
+ if(cat.value==='Anders'&&!$('otherCategory').value.trim()){out.innerHTML='<h3>Welke categorie bedoel je?</h3><p>Schrijf op wat je wilt herstellen.</p>';return;}
+ if(d&&(!kind.value||!brand.value||!problem.value||(brand.value==='Andere'&&!$('otherBrand').value.trim())||(kind.value==='Andere'&&!$('otherKind').value.trim()))){out.innerHTML='<h3>Vul je keuze aan</h3><p>Kies soort, merk en probleem. Bij “Andere” kun je zelf invullen.</p>';return;}
+ const selectedCategory=cat.value==='Anders'?$('otherCategory').value:cat.value;
+ const selectedIssue=problem.value;
+ const steps=(advice[selectedCategory]&&advice[selectedCategory][selectedIssue])||['Schakel het toestel uit als dat veilig kan en raadpleeg de handleiding van de fabrikant.','Controleer alleen eenvoudige zaken die in de handleiding als gebruikerscontrole staan.','Noteer foutmeldingen en wanneer het probleem optreedt. Deel geen persoonsgegevens.','Als het probleem blijft bestaan, laat het toestel nakijken door een geschikte hersteller.'];
+ const li=steps.map(x=>'<li>'+esc(x)+'</li>').join('');
+ out.innerHTML='<h3>Gratis eerste hulp van Reparo</h3><p>Voor <b>'+esc(selectedCategory)+'</b> – '+esc(selectedIssue||'probleem')+'</p><ol>'+li+'</ol><p><b>Jouw beschrijving:</b> '+esc(p)+'</p><p style="font-size:13px;color:#52657a">Dit zijn algemene tips, geen diagnose. Reparo gebruikt hier geen AI en stuurt je gegevens nergens naartoe.</p>';
+});
+</script></body></html>
