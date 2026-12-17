@@ -34,6 +34,7 @@ section{padding:55px 0}.heading{text-align:center;margin:0 auto 28px;max-width:6
 <div class="field" id="otherBrandField" hidden><label for="otherBrand">Ander merk – schrijf zelf</label><input id="otherBrand" maxlength="60" placeholder="Typ hier het merk"></div>
 <div class="field" id="otherCategoryField" hidden><label for="otherCategory">Welke categorie?</label><input id="otherCategory" maxlength="60" placeholder="Schrijf zelf wat je wilt herstellen"></div>
 <div class="field" id="problemField" hidden><label for="problem">Wat is het probleem?</label><select id="problem"><option value="">Kies een probleem</option></select></div>
+<div class="field" id="otherProblemField" hidden><label for="otherProblem">Ander probleem – schrijf zelf</label><input id="otherProblem" maxlength="100" placeholder="Beschrijf kort wat er misgaat"></div>
 <div class="field"><label for="desc">Beschrijf het probleem in je eigen woorden</label><textarea id="desc" placeholder="Wat gebeurt er precies? Wanneer begon het? Zijn er foutmeldingen?"></textarea></div>
 <button class="button" id="submit">Bekijk gratis Reparo-hulp</button>
 <p style="font-size:13px;color:var(--muted);margin:12px 0 0">Je beschrijving blijft op deze pagina. Er wordt niets naar een server gestuurd en er zijn geen AI-kosten.</p>
@@ -53,9 +54,10 @@ const data={
  'Huishoudtoestel':{kinds:['Wasmachine','Droogkast','Vaatwasser','Koelkast','Diepvriezer','Oven','Microgolfoven','Stofzuiger','Koffiemachine','Andere'],brands:['Bosch','Siemens','Samsung','LG','Whirlpool','AEG','Miele','Philips','Beko','Electrolux','Zanussi','Andere'],problems:['Start niet','Pompt geen water af','Wordt niet warm','Wast niet goed','Koelt niet','Vriest niet','Maakt veel lawaai','Lekt water','Geeft foutcode','Maakt geen koffie','Andere']}
 };
 function fill(select,items,label){select.innerHTML='<option value="">'+label+'</option>'+items.map(x=>'<option>'+x+'</option>').join('');}
-function update(){const d=data[cat.value];$('kindField').hidden=!d;$('brandField').hidden=!d;$('problemField').hidden=!d;$('otherCategoryField').hidden=cat.value!=='Anders';$('otherBrandField').hidden=true;$('otherKindField').hidden=true;if(d){fill(kind,d.kinds,'Kies een soort');fill(brand,d.brands,'Kies een merk');fill(problem,d.problems,'Kies een probleem');}else{fill(kind,[],'Kies een soort');fill(brand,[],'Kies een merk');fill(problem,[],'Kies een probleem');}}
-cat.addEventListener('change',()=>{update();});
+function update(){const d=data[cat.value];$('otherProblemField').hidden=true;$('kindField').hidden=!d;$('brandField').hidden=!d;$('problemField').hidden=!d;$('otherCategoryField').hidden=cat.value!=='Anders';$('otherBrandField').hidden=true;$('otherKindField').hidden=true;if(d){fill(kind,d.kinds,'Kies een soort');fill(brand,d.brands,'Kies een merk');fill(problem,d.problems,'Kies een probleem');}else{fill(kind,[],'Kies een soort');fill(brand,[],'Kies een merk');fill(problem,[],'Kies een probleem');}}
+cat.addEventListener('change',()=>{update();$('otherKind').value='';$('otherBrand').value='';$('otherProblem').value='';});
 brand.addEventListener('change',()=>{$('otherBrandField').hidden=brand.value!=='Andere';});
+problem.addEventListener('change',()=>{$('otherProblemField').hidden=problem.value!=='Andere';});
 kind.addEventListener('change',()=>{$('otherKindField').hidden=kind.value!=='Andere';});
 document.querySelectorAll('.category').forEach(b=>b.addEventListener('click',()=>{const v=b.dataset.cat;cat.value=v;update();document.querySelectorAll('.category').forEach(x=>x.classList.toggle('active',x===b));$('zoek').scrollIntoView({behavior:'smooth'});desc.focus();}));
 function esc(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
@@ -122,9 +124,14 @@ $('submit').addEventListener('click',()=>{
  if(cat.value==='Anders'&&!$('otherCategory').value.trim()){out.innerHTML='<h3>Welke categorie bedoel je?</h3><p>Schrijf op wat je wilt herstellen.</p>';return;}
  if(d&&(!kind.value||!brand.value||!problem.value||(brand.value==='Andere'&&!$('otherBrand').value.trim())||(kind.value==='Andere'&&!$('otherKind').value.trim()))){out.innerHTML='<h3>Vul je keuze aan</h3><p>Kies soort, merk en probleem. Bij “Andere” kun je zelf invullen.</p>';return;}
  const selectedCategory=cat.value==='Anders'?$('otherCategory').value:cat.value;
- const selectedIssue=problem.value;
- const steps=(advice[selectedCategory]&&advice[selectedCategory][selectedIssue])||['Schakel het toestel uit als dat veilig kan en raadpleeg de handleiding van de fabrikant.','Controleer alleen eenvoudige zaken die in de handleiding als gebruikerscontrole staan.','Noteer foutmeldingen en wanneer het probleem optreedt. Deel geen persoonsgegevens.','Als het probleem blijft bestaan, laat het toestel nakijken door een geschikte hersteller.'];
+ const selectedKind=kind.value==='Andere'?$('otherKind').value:kind.value;
+ const selectedBrand=brand.value==='Andere'?$('otherBrand').value:brand.value;
+ const selectedIssue=problem.value==='Andere'?$('otherProblem').value:problem.value;
+ if(d && problem.value==='Andere' && !selectedIssue.trim()){out.innerHTML='<h3>Welk probleem bedoel je?</h3><p>Beschrijf het probleem kort.</p>';return;}
+ const categoryAdvice=advice[selectedCategory]||{};
+ const steps=categoryAdvice[selectedIssue]||['Schakel het toestel uit als dat veilig kan en raadpleeg de handleiding van de fabrikant.','Controleer alleen eenvoudige zaken die in de handleiding als gebruikerscontrole staan.','Noteer foutmeldingen en wanneer het probleem optreedt. Deel geen persoonsgegevens.','Als het probleem blijft bestaan, laat het toestel nakijken door een geschikte hersteller.'];
  const li=steps.map(x=>'<li>'+esc(x)+'</li>').join('');
- out.innerHTML='<h3>Gratis eerste hulp van Reparo</h3><p>Voor <b>'+esc(selectedCategory)+'</b> – '+esc(selectedIssue||'probleem')+'</p><ol>'+li+'</ol><p><b>Jouw beschrijving:</b> '+esc(p)+'</p><p style="font-size:13px;color:#52657a">Dit zijn algemene tips, geen diagnose. Reparo gebruikt hier geen AI en stuurt je gegevens nergens naartoe.</p>';
+ const details=[selectedCategory,selectedKind,selectedBrand,selectedIssue].filter(Boolean).map(esc).join(' · ');
+ out.innerHTML='<h3>Gratis eerste hulp van Reparo</h3><p><b>Jouw keuze:</b> '+details+'</p><ol>'+li+'</ol><p><b>Jouw beschrijving:</b> '+esc(p)+'</p><p style="font-size:13px;color:#52657a">Dit zijn algemene tips, geen diagnose. Reparo gebruikt hier geen AI en stuurt je gegevens nergens naartoe.</p>';
 });
 </script></body></html>
